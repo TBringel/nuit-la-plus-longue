@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La Nuit la plus longue</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="L'écran d'une murder party dans un observatoire des Alpes, le 21 décembre 1928.">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="css/commun.css">
+<link rel="stylesheet" href="css/ecran.css">
+</head>
+<body>
+<canvas id="neige" aria-hidden="true"></canvas>
+<header id="barre">
+  <nav id="onglets" aria-label="Navigation">
+    <button data-o="nuit">La nuit</button>
+    <button data-o="plan">Le plan</button>
+    <button data-o="cercle">Le Cercle</button>
+    <button data-o="preuves">Les preuves<b id="nb"></b></button>
+    <button data-o="regles">Les règles</button>
+  </nav>
+  <p id="mini"></p>
+  <div id="outils">
+    <button id="b-son" aria-pressed="false">Son coupé</button>
+    <button id="b-plein">Plein écran</button>
+    <button id="b-regie">Régie</button>
+  </div>
+</header>
+<ol id="frise" aria-label="Avancée de la soirée"></ol>
+<main>
+  <section id="o-nuit">
+    <div id="accueil">
+      <p class="lieu">Observatoire du Pic de l'Ourse</p>
+      <h1><small>La nuit</small> la plus longue</h1>
+      <p class="lieu">21 décembre 1928, solstice d'hiver</p>
+      <button id="b-entrer" class="or">Entrer dans l'Observatoire</button>
+    </div>
+    <div id="jeu" hidden>
+      <figure id="horloge"><svg viewBox="-110 -110 220 220" role="img" aria-label="Horloge"></svg><figcaption></figcaption></figure>
+      <div id="acte"><p class="lieu" id="j-acte"></p><h1 id="j-titre"></h1><p id="j-question"></p><ul id="j-consignes"></ul><p id="j-reste"></p></div>
+    </div>
+  </section>
+  <section id="o-plan" hidden>
+    <div id="carte"><img src="img/plan.webp" alt="Plan de l'Observatoire en coupe" width="2000" height="1412"><svg viewBox="0 0 2000 1412" aria-hidden="true"></svg></div>
+    <aside><h2>Où fouiller</h2><div id="lieux"></div></aside>
+  </section>
+  <section id="o-cercle" hidden><div id="cartes"></div></section>
+  <section id="o-preuves" hidden><h2>La table des preuves</h2><div id="table"></div></section>
+  <section id="o-regles" hidden>
+    <article><h2>Pendant l'enquête</h2><ul>
+      <li><b>Parler.</b> Circule, isole-toi avec quelqu'un, interroge, négocie, accuse.</li>
+      <li><b>Fouiller, une fois par acte.</b> Dis à Joss où tu cherches. La première demande l'emporte et on ne change pas d'avis. À l'acte III, on fouille par équipes de deux.</li>
+      <li><b>Confronter.</b> Demande à Joss de convoquer deux personnes devant tous, trois minutes.</li>
+      <li><b>Murmurer.</b> Une fois dans la soirée, glisse un mot anonyme, vrai ou faux, dans la boîte.</li></ul></article>
+    <article><h2>Les règles d'or</h2><ul>
+      <li>Tu peux mentir, te taire, promettre, trahir.</li>
+      <li>Ta fiche et tes souvenirs ne se montrent pas et ne se lisent pas : tu les racontes.</li>
+      <li>Les pièces à conviction et les objets disent toujours vrai. Les gens, non.</li>
+      <li>Joss ne ment jamais sur un fait ni sur une pièce.</li>
+      <li>« Établi devant tous » : dit à voix haute devant le groupe, et non démenti de façon crédible. Joss tranche.</li>
+      <li>Personne n'est éliminé. Les téléphones restent dans la boîte.</li></ul></article>
+    <article><h2>La fin de la nuit</h2><ul>
+      <li><b>Les plaidoiries.</b> Une minute par personne : qui, comment, pourquoi.</li>
+      <li><b>L'accusation.</b> Chacun écrit en secret le nom de l'assassin et celui de la personne qui l'aide.</li>
+      <li><b>L'aube.</b> L'assassin est démasqué si son nom arrive seul en tête.</li></ul></article>
+    <article><h2>Les étoiles</h2><table><tbody>
+      <tr><td>Le bon assassin<br><small>sauf l'assassin et la personne qui l'aide</small></td><td>2</td></tr>
+      <tr><td>L'assassin n'est pas démasqué<br><small>pour l'assassin et la personne qui l'aide</small></td><td>2</td></tr>
+      <tr><td>But personnel atteint<br><small>1 seule étoile s'il l'est à moitié</small></td><td>2</td></tr>
+      <tr><td>La bonne personne qui l'aide<br><small>sauf l'assassin et la personne qui l'aide</small></td><td>1</td></tr>
+      <tr><td>Meilleur jeu de rôle<br><small>au choix du MJ</small></td><td>1</td></tr></tbody></table></article>
+  </section>
+</main>
+<div id="surprise" role="status" hidden></div>
+<div id="scene" role="dialog" aria-modal="true" aria-label="Annonce" hidden><div id="s-corps"></div><button id="s-fermer">Fermer</button></div>
+<dialog id="d-regie">
+  <h2>Ouvrir la régie</h2>
+  <p>La régie est réservée au MJ et protégée par un mot de passe.</p>
+  <div class="deux">
+    <div><h3>Sur ton téléphone</h3><div id="qr"></div><p>Code de cet écran : <b id="code"></b></p><p id="lien-etat" role="status"></p></div>
+    <div><h3>Sur cet ordinateur</h3><p>La régie s'ouvre dans une autre fenêtre. Garde-la sur ton écran, et cette page-ci sur la télé.</p><button id="b-fenetre" class="or">Ouvrir dans une fenêtre</button></div>
+  </div>
+  <form method="dialog"><button>Fermer</button></form>
+</dialog>
+<script src="js/donnees.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/sons.js"></script>
+<script src="js/horloge.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/ecran.js"></script>
+</body>
+</html>

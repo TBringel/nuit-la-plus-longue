@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Régie, La Nuit la plus longue</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
+<link rel="stylesheet" href="css/commun.css">
+<link rel="stylesheet" href="css/regie.css">
+</head>
+<body>
+<form id="porte">
+  <img src="img/lanterne.webp" alt="" width="96" height="96">
+  <h1>La régie du MJ</h1>
+  <p>Cette page contient toute la solution. Si tu joues ce soir, referme-la.</p>
+  <label for="mdp">Mot de passe</label>
+  <input id="mdp" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+  <label class="ligne"><input type="checkbox" id="voir"> Afficher le mot de passe</label>
+  <button class="or">Ouvrir</button>
+  <p id="erreur" role="alert"></p>
+</form>
+<div id="regie" hidden>
+  <header>
+    <div class="tete"><button id="prec" aria-label="Étape précédente">◀</button><div><p id="etape"></p><p id="temps"></p></div><button id="suiv" aria-label="Étape suivante">▶</button></div>
+    <div class="boutons"><button id="pause"></button><button data-min="-5">−5 min</button><button data-min="-1">−1</button><button data-min="1">+1</button><button data-min="5">+5 min</button></div>
+    <p id="lien" role="status"></p>
+  </header>
+  <nav id="menu"><button data-v="scene">En scène</button><button data-v="fouilles">Fouilles</button><button data-v="persos">Personnages</button><button data-v="final">Final</button><button data-v="guide">Guide</button></nav>
+  <main id="vue"></main>
+</div>
+<dialog id="d"></dialog>
+<script src="js/donnees.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/mj.chiffre.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script src="js/regie.js"></script>
+</body>
+</html>
