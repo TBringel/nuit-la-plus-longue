@@ -25,6 +25,7 @@ async function entrer(mdp, discret) {
   dessiner(); relier(); veille();
 }
 $('#porte').onsubmit = e => { e.preventDefault(); entrer($('#mdp').value); };
+$('#porte button').disabled = false; // le bouton n'est actif qu'une fois la page prête
 $('#voir').onchange = e => { $('#mdp').type = e.target.checked ? 'text' : 'password'; };
 
 // Étapes et temps
