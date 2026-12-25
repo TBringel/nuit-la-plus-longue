@@ -8,7 +8,7 @@ Le site d'une murder party : un observatoire des Alpes, le 21 décembre 1928. Si
 
 | Page | Pour qui | Contenu |
 |---|---|---|
-| `index.html` | Tout le monde, sur la télé | L'horloge du jeu, le plan et les lieux fouillés, les personnages, les preuves posées sur la table, les règles |
+| `index.html` | Tout le monde, sur la télé | La maquette de l'Observatoire, dont les pièces s'éclairent d'acte en acte, l'horloge du jeu, les lieux fouillés, les personnages, les preuves posées sur la table, les règles |
 | `regie.html` | Le MJ seul, sur son téléphone ou son ordinateur | Le déroulé, les textes à lire, les fouilles, les votes, les étoiles et le guide complet |
 
 ## Le soir du jeu
@@ -43,4 +43,4 @@ Dans l'éditeur du site, ajoute un bloc **Intégrer un code** (*Embed Code*) et 
 
 ## Crédits
 
-Polices Limelight, Josefin Sans et Alegreya (licence OFL). Bibliothèques [PeerJS](https://peerjs.com) et [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (licence MIT). La liaison avec le téléphone passe par le service public gratuit de PeerJS ; elle ne transporte que ce que l'écran affiche.
+Polices Bellefair et Jost (licence OFL). Maquette et portraits 3D réalisés avec Blender pour ce jeu. Bibliothèques [PeerJS](https://peerjs.com) et [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (licence MIT). La liaison avec le téléphone passe par le service public gratuit de PeerJS ; elle ne transporte que ce que l'écran affiche.

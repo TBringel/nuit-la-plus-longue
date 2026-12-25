@@ -1,16 +1,13 @@
-@font-face{font-family:Limelight;src:url(../police/limelight-latin-400-normal.woff2);font-display:swap}
-@font-face{font-family:Josefin;font-weight:400;src:url(../police/josefin-sans-latin-400-normal.woff2);font-display:swap}
-@font-face{font-family:Josefin;font-weight:600;src:url(../police/josefin-sans-latin-600-normal.woff2);font-display:swap}
-@font-face{font-family:Alegreya;font-weight:400;src:url(../police/alegreya-latin-400-normal.woff2);font-display:swap}
-@font-face{font-family:Alegreya;font-weight:700;src:url(../police/alegreya-latin-700-normal.woff2);font-display:swap}
-@font-face{font-family:Alegreya;font-style:italic;src:url(../police/alegreya-latin-400-italic.woff2);font-display:swap}
-:root{color-scheme:dark;--nuit:#0e1a2b;--nuit2:#1b2e48;--nuit3:#2a4465;--laiton:#c8a24b;--clair:#ebcf87;--ivoire:#f2e8d5;--creme:#fbf5e8;--braise:#b5482a;--neige:#a9b4c0;--encre:#1a2230;
---titre:Limelight,"Poiret One",Georgia,serif;--label:Josefin,"Century Gothic",Futura,sans-serif;--texte:Alegreya,Georgia,serif}
+@font-face{font-family:Bellefair;src:url(../police/bellefair-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Jost;font-weight:400;src:url(../police/jost-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Jost;font-weight:500 700;src:url(../police/jost-latin-500-normal.woff2);font-display:swap}
+:root{color-scheme:dark;--nuit:#0d1330;--nuit2:#1a2350;--nuit3:#2f3c78;--laiton:#e39a4b;--clair:#ffcb8a;--ivoire:#eef0fa;--creme:#fffaf0;--braise:#b8371f;--neige:#b4bfe2;--encre:#1b1a22;
+--titre:Bellefair,"Cormorant Garamond",Georgia,serif;--label:Jost,Futura,"Century Gothic",sans-serif;--texte:Jost,Futura,"Century Gothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--nuit);color:var(--ivoire);font-family:var(--texte)}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--titre);font-weight:400;color:var(--clair);line-height:1.1;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;font-family:var(--label);font-weight:600}
+button{cursor:pointer;font-family:var(--label);font-weight:500}
 :focus-visible{outline:2px solid var(--clair);outline-offset:2px}

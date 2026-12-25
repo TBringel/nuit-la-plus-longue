@@ -8,14 +8,14 @@ const nomJoueur = id => etat.noms?.[id] ? ` (${h(etat.noms[id])})` : '';
 
 function carte() {
   const a = etat.acte, svg = $('#carte svg');
-  svg.innerHTML = PIECES.map(p => {
+  svg.innerHTML = '<g class="pieces">' + PIECES.map(p => {
     const cls = p.acte > a ? 'verrou' : p.acte === a ? 'ouvre' : ''; if (!cls) return '';
     return p.forme ? `<path class="${cls}" d="${p.forme}"/>` : `<rect class="${cls}" x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}"/>`;
   }).join('') + LIEUX.map(l => {
     const [x, y] = l.xy;
-    if (etat.jetons.includes(l.id)) return `<g class="jeton" transform="translate(${x} ${y})"><circle r="25"/><path d="M-9,-9L9,9M9,-9L-9,9"/></g>`;
-    return l.acte <= a ? `<circle class="libre" cx="${x}" cy="${y}" r="15"/>` : '';
-  }).join('');
+    if (etat.jetons.includes(l.id)) return `<g class="jeton" transform="translate(${x} ${y})"><circle r="15"/><path d="M-5.5,-5.5L5.5,5.5M5.5,-5.5L-5.5,5.5"/></g>`;
+    return l.acte <= a ? `<circle class="halo" cx="${x}" cy="${y}" r="16"/><circle class="libre" cx="${x}" cy="${y}" r="8"/>` : '';
+  }).join('') + NOMS.map(([t, x, y]) => `<text x="${x}" y="${y}"${/vest|cuis|TSF|escal|terr/i.test(t) ? ' class="petit"' : ''}>${h(t)}</text>`).join('') + '</g><g class="pendule" transform="translate(711.9 650)"><path class="hh" d="M0,2V-8"/><path class="mm" d="M0,3V-12.5"/></g>';
   const nom = l => h(l.salle + (l.nom ? ', ' + l.nom : ''));
   $('#lieux').innerHTML = [1, 2, 3].map(n => {
     const lieux = LIEUX.filter(l => l.acte === n);
@@ -31,12 +31,12 @@ function scene() {
   el.hidden = !s; if (!s) { cleScene = ''; return; }
   const cle = JSON.stringify({ ...s, chrono: 0 }); if (cle === cleScene) return; const nouvelle = s.id !== (cleScene && JSON.parse(cleScene).id); cleScene = cle;
   const textes = (s.textes || []).map(t => `<p class="grand">${h(t)}</p>`).join(''), titre = s.titre ? `<h2>${h(s.titre)}</h2>` : '';
-  const visages = (s.qui || []).map(parId).filter(Boolean).map(p => `<figure>${portrait(p)}<figcaption>${h(etat.noms?.[p.id] || '')}</figcaption></figure>`);
+  const visages = (s.qui || []).map(parId).filter(Boolean).map(p => `<figure>${portrait(p)}<figcaption>${h(p.nom)}${nomJoueur(p.id)}</figcaption></figure>`);
   if (s.type === 'horloges') {
     corps.innerHTML = titre + `<div class="duo">${s.horloges.map(x => `<figure><svg viewBox="-110 -110 220 220" role="img" aria-label="${h(x.nom + ' : ' + x.h)}"></svg><figcaption>${h(x.nom)}</figcaption></figure>`).join('')}</div>` + textes;
     $$('svg', corps).forEach((v, i) => { dessinerHorloge(v); reglerHorloge(v, minutes(s.horloges[i].h)); });
   } else if (s.type === 'chrono') corps.innerHTML = titre + `<div class="duo">${visages[0] || ''}<div class="chrono"></div>${visages[1] || ''}</div>` + textes;
-  else if (s.type === 'perso') { const p = parId(s.qui?.[0]); corps.innerHTML = p ? `<div class="perso">${portrait(p)}<div><p class="lieu">${h(p.astre)}${nomJoueur(p.id)}</p><h2>${h(p.nom)}</h2><p class="lieu">${h(p.role)}</p><br><p class="grand" style="font-style:normal">${h(p.bio)}</p></div></div>` : ''; }
+  else if (s.type === 'perso') { const p = parId(s.qui?.[0]); corps.innerHTML = p ? `<div class="perso">${portrait(p)}<div><p class="lieu">${h(p.astre)}${nomJoueur(p.id)}</p><h2>${h(p.nom)}</h2><p class="lieu">${h(p.role)}</p><br><p class="grand">${h(p.bio)}</p></div></div>` : ''; }
   else if (s.type === 'piece') corps.innerHTML = `<div class="piece">${htmlPiece(s.piece)}</div>`;
   else if (s.type === 'liste') corps.innerHTML = titre + `<ul class="voix">${(s.lignes || []).map(l => `<li><span>${h(l[0])}</span><b>${h(l[1])}</b></li>`).join('')}</ul><br>` + textes;
   else corps.innerHTML = titre + textes;
@@ -47,8 +47,11 @@ let etapeVue = etat.etape;
 function afficher() {
   const dehors = etat.etape === 0;
   document.body.classList.toggle('dehors', dehors && etat.onglet === 'nuit');
+  document.body.dataset.cam = dehors && etat.onglet === 'nuit' ? 'accueil' : etat.onglet;
+  Decor.montrer(dehors ? 'accueil' : etat.etape === 7 ? 'aube' : etat.acte); Decor.redessiner();
   $('#accueil').hidden = !dehors; $('#jeu').hidden = dehors;
   $('#j-acte').textContent = FRISE.find(f => f[1].includes(etat.etape))?.[0] || '';
+  $('#j-acte').hidden = $('#j-acte').textContent === etat.titre;
   $('#j-titre').textContent = etat.titre; $('#j-question').textContent = etat.question;
   $('#j-consignes').innerHTML = (etat.consignes || []).map(c => `<li>${h(c)}</li>`).join('');
   $('#horloge figcaption').textContent = etat.pendule?.nom || '';
@@ -57,17 +60,22 @@ function afficher() {
   $(`#onglets [data-o=${etat.onglet}]`)?.setAttribute('aria-current', 'page');
   $('#nb').textContent = etat.preuves.length || '';
   $('#table').innerHTML = etat.preuves.length ? etat.preuves.map(p => `<button class="piece" data-n="${h(p.n)}">${htmlPiece(p)}</button>`).join('') : '<p class="vide">La table est vide. Les pièces trouvées y seront posées à la fin de chaque acte.</p>';
-  $('#cartes').innerHTML = PERSOS.map(p => `<button data-p="${p.id}">${portrait(p)}${etat.noms?.[p.id] ? `<span>${h(etat.noms[p.id])}</span>` : ''}</button>`).join('');
+  $('#cartes').innerHTML = PERSOS.map(p => `<button data-p="${p.id}"${p.pnj ? ' class="pnj"' : ''}>${portrait(p)}<div class="qui">${etat.noms?.[p.id] ? `<span>${h(etat.noms[p.id])}</span>` : ''}<b>${h(p.nom)}</b><i>${h(p.role)}</i></div></button>`).join('');
   carte(); scene(); tic();
   if (etat.etape !== etapeVue) { etapeVue = etat.etape; Sons.jouer('cloche'); programmer(); }
   if (etat.surprise && etat.surprise.id !== surpriseVue) { surpriseVue = etat.surprise.id; if (Date.now() - etat.surprise.id < 20000) montrerSurprise(etat.surprise.n); }
 }
 
+let salon = 1380;
 function tic() {
   const m = heureDuJeu();
   $('#mini').textContent = m == null ? '' : `${Math.floor(m / 60)} h ${String(Math.floor(m % 60)).padStart(2, '0')}`;
   $('#mini').hidden = etat.onglet === 'nuit';
   if (m != null) reglerHorloge(svgH, m);
+  // La pendule du salon tourne aussi dans la maquette, tant que c'est elle qui donne l'heure.
+  if (m != null && /salon/.test(etat.pendule.nom)) salon = m;
+  reglerHorloge($('#carte .pendule'), salon);
+  Decor.cible = m == null ? 0 : Math.min(1, ((m + 60) % 1440) / 540);
   const reste = etat.duree * 60000 - ecoule(etat.chrono);
   $('#j-reste').textContent = etat.afficherReste && etat.duree ? (reste > 60000 ? `Encore ${Math.ceil(reste / 60000)} minutes` : 'La fin approche') : '';
   $('#frise .ici')?.style.setProperty('--p', Math.min(100, etat.duree ? 100 * ecoule(etat.chrono) / (etat.duree * 60000) : 0) + '%');

@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="css/ecran.css">
 </head>
 <body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<div id="carte"><div id="vues" aria-hidden="true"></div><svg viewBox="0 0 2000 900" role="img" aria-label="L'Observatoire en coupe, avec ses pièces"></svg></div>
+<div id="voile" aria-hidden="true"></div>
 <canvas id="neige" aria-hidden="true"></canvas>
 <header id="barre">
   <nav id="onglets" aria-label="Navigation">
@@ -26,13 +29,11 @@
     <button id="b-regie">Régie</button>
   </div>
 </header>
-<ol id="frise" aria-label="Avancée de la soirée"></ol>
 <main>
   <section id="o-nuit">
     <div id="accueil">
-      <p class="lieu">Observatoire du Pic de l'Ourse</p>
-      <h1><small>La nuit</small> la plus longue</h1>
-      <p class="lieu">21 décembre 1928, solstice d'hiver</p>
+      <h1><span>La nuit</span> <span>la plus longue</span></h1>
+      <p class="lieu">Observatoire du Pic de l'Ourse, <span>21 décembre 1928, solstice d'hiver</span></p>
       <button id="b-entrer" class="or">Entrer dans l'Observatoire</button>
     </div>
     <div id="jeu" hidden>
@@ -41,8 +42,7 @@
     </div>
   </section>
   <section id="o-plan" hidden>
-    <div id="carte"><img src="img/plan.webp" alt="Plan de l'Observatoire en coupe" width="2000" height="1412"><svg viewBox="0 0 2000 1412" aria-hidden="true"></svg></div>
-    <aside><h2>Où fouiller</h2><div id="lieux"></div></aside>
+    <aside><h2>Où fouiller</h2><div id="lieux"></div><p class="note">Le passage sous le grand escalier abrite l'armoire de l'horloge mère. Un escalier de service mène à la salle des machines.</p></aside>
   </section>
   <section id="o-cercle" hidden><div id="cartes"></div></section>
   <section id="o-preuves" hidden><h2>La table des preuves</h2><div id="table"></div></section>
@@ -71,6 +71,7 @@
       <tr><td>Meilleur jeu de rôle<br><small>au choix du MJ</small></td><td>1</td></tr></tbody></table></article>
   </section>
 </main>
+<ol id="frise" aria-label="Avancée de la soirée"></ol>
 <div id="surprise" role="status" hidden></div>
 <div id="scene" role="dialog" aria-modal="true" aria-label="Annonce" hidden><div id="s-corps"></div><button id="s-fermer">Fermer</button></div>
 <dialog id="d-regie">
@@ -86,6 +87,7 @@
 <script src="js/commun.js"></script>
 <script src="js/sons.js"></script>
 <script src="js/horloge.js"></script>
+<script src="js/maison.js"></script>
 <script src="vendor/peerjs.min.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="js/ecran.js"></script>
